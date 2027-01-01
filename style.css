@@ -157,3 +157,18 @@ Tags: news, blog, entertainment, one-column, two-columns, three-columns, custom-
  .np-breadcrumbs{padding-top:10px;padding-bottom:8px}
 }
 @media(max-width:420px){.np-widget-grid{grid-template-columns:1fr}}
+
+
+/* Navigation on the left, search bar on the right */
+.np-nav-inner{justify-content:space-between}
+.np-nav-inner .np-main-nav{order:1;flex:1 1 auto}
+.np-nav-inner .np-main-nav>div>ul,
+.np-nav-inner .np-main-nav>ul{justify-content:flex-start}
+.np-nav-search{order:2;flex:0 0 250px;margin-left:auto}
+@media(max-width:760px){
+  .np-nav-inner{flex-direction:column;align-items:stretch}
+  .np-nav-inner .np-main-nav{order:1;width:100%}
+  .np-nav-inner .np-main-nav>div>ul,
+  .np-nav-inner .np-main-nav>ul{justify-content:flex-start}
+  .np-nav-search{order:2;flex:initial;width:100%;max-width:none;margin:10px 0 0}
+}
