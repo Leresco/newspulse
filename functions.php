@@ -38,6 +38,7 @@ function newspulse_widgets_init() {
     register_sidebar( array( 'name' => __( 'Footer Column 1', 'newspulse' ), 'id' => 'footer-1', 'before_widget' => '<div class="np-footer-widget">', 'after_widget' => '</div>', 'before_title' => '<h3>', 'after_title' => '</h3>' ) );
     register_sidebar( array( 'name' => __( 'Footer Column 2', 'newspulse' ), 'id' => 'footer-2', 'before_widget' => '<div class="np-footer-widget">', 'after_widget' => '</div>', 'before_title' => '<h3>', 'after_title' => '</h3>' ) );
     register_sidebar( array( 'name' => __( 'Footer Column 3', 'newspulse' ), 'id' => 'footer-3', 'before_widget' => '<div class="np-footer-widget">', 'after_widget' => '</div>', 'before_title' => '<h3>', 'after_title' => '</h3>' ) );
+    register_sidebar( array( 'name' => __( 'Footer Column 4', 'newspulse' ), 'id' => 'footer-4', 'description' => __( 'Optional fourth footer area for extra widgets or an author profile.', 'newspulse' ), 'before_widget' => '<div class="np-footer-widget">', 'after_widget' => '</div>', 'before_title' => '<h3>', 'after_title' => '</h3>' ) );
 }
 add_action( 'widgets_init', 'newspulse_widgets_init' );
 
@@ -99,3 +100,69 @@ function newspulse_category_name() {
 function newspulse_excerpt( $length = 18 ) {
     return wp_trim_words( get_the_excerpt(), $length, '…' );
 }
+
+
+/**
+ * Optional author profile widget for the footer.
+ */
+class Newspulse_Author_Profile_Widget extends WP_Widget {
+    public function __construct() {
+        parent::__construct(
+            'newspulse_author_profile',
+            __( 'Newspulse: Author Profile', 'newspulse' ),
+            array( 'description' => __( 'Display an author photo, name, biography and profile link.', 'newspulse' ) )
+        );
+    }
+
+    public function widget( $args, $instance ) {
+        $title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'About the Author', 'newspulse' );
+        $name = ! empty( $instance['name'] ) ? $instance['name'] : '';
+        $bio = ! empty( $instance['bio'] ) ? $instance['bio'] : '';
+        $image = ! empty( $instance['image'] ) ? $instance['image'] : '';
+        $url = ! empty( $instance['url'] ) ? $instance['url'] : '';
+        echo $args['before_widget'];
+        if ( $title ) { echo $args['before_title'] . esc_html( $title ) . $args['after_title']; }
+        echo '<div class="np-author-profile">';
+        if ( $image ) { echo '<img class="np-author-photo" src="' . esc_url( $image ) . '" alt="' . esc_attr( $name ) . '">'; }
+        if ( $name ) { echo '<h4 class="np-author-name">' . esc_html( $name ) . '</h4>'; }
+        if ( $bio ) { echo '<p class="np-author-bio">' . esc_html( $bio ) . '</p>'; }
+        if ( $url ) { echo '<a class="np-author-link" href="' . esc_url( $url ) . '">' . esc_html__( 'View Profile', 'newspulse' ) . '</a>'; }
+        echo '</div>';
+        echo $args['after_widget'];
+    }
+
+    public function form( $instance ) {
+        $fields = array(
+            'title' => __( 'Widget title', 'newspulse' ),
+            'name'  => __( 'Author name', 'newspulse' ),
+            'image' => __( 'Photo URL', 'newspulse' ),
+            'bio'   => __( 'Short biography', 'newspulse' ),
+            'url'   => __( 'Profile or website URL', 'newspulse' ),
+        );
+        foreach ( $fields as $key => $label ) {
+            $value = isset( $instance[ $key ] ) ? $instance[ $key ] : '';
+            echo '<p><label for="' . esc_attr( $this->get_field_id( $key ) ) . '">' . esc_html( $label ) . '</label>';
+            if ( 'bio' === $key ) {
+                echo '<textarea class="widefat" rows="4" id="' . esc_attr( $this->get_field_id( $key ) ) . '" name="' . esc_attr( $this->get_field_name( $key ) ) . '">' . esc_textarea( $value ) . '</textarea>';
+            } else {
+                echo '<input class="widefat" type="' . ( 'url' === $key || 'image' === $key ? 'url' : 'text' ) . '" id="' . esc_attr( $this->get_field_id( $key ) ) . '" name="' . esc_attr( $this->get_field_name( $key ) ) . '" value="' . esc_attr( $value ) . '">';
+            }
+            echo '</p>';
+        }
+    }
+
+    public function update( $new_instance, $old_instance ) {
+        return array(
+            'title' => sanitize_text_field( $new_instance['title'] ?? '' ),
+            'name'  => sanitize_text_field( $new_instance['name'] ?? '' ),
+            'image' => esc_url_raw( $new_instance['image'] ?? '' ),
+            'bio'   => sanitize_textarea_field( $new_instance['bio'] ?? '' ),
+            'url'   => esc_url_raw( $new_instance['url'] ?? '' ),
+        );
+    }
+}
+function newspulse_register_author_profile_widget() {
+    register_widget( 'Newspulse_Author_Profile_Widget' );
+}
+add_action( 'widgets_init', 'newspulse_register_author_profile_widget' );
+
