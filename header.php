@@ -1,0 +1,40 @@
+<?php
+/** Header template. @package Newspulse */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head><meta charset="<?php bloginfo( 'charset' ); ?>"><meta name="viewport" content="width=device-width, initial-scale=1"><?php wp_head(); ?></head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<a class="screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'newspulse' ); ?></a>
+<header class="np-site-header">
+ <div class="np-container np-header-inner">
+  <div class="np-brand">
+   <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php bloginfo( 'name' ); ?>">
+    <?php if ( has_custom_logo() ) { the_custom_logo(); } else { ?>
+    <svg class="np-brand-mark" viewBox="0 0 100 55" fill="none" aria-hidden="true"><path d="M2 29h20l8-10 7 25 9-39 9 48 8-27 7 8h28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <?php } ?>
+   </a>
+   <div class="np-brand-copy">
+    <a class="np-site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php $name = get_bloginfo( 'name' ); $parts = preg_split( '/(?<=pulse)/i', $name, 2 ); echo esc_html( $name ); ?></a>
+    <?php if ( get_theme_mod( 'newspulse_tagline_display', 1 ) && get_bloginfo( 'description' ) ) : ?><span class="np-tagline"><?php bloginfo( 'description' ); ?></span><?php endif; ?>
+   </div>
+  </div>
+  <nav class="np-main-nav" id="np-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'newspulse' ); ?>">
+   <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'wp_page_menu', 'depth' => 3 ) ); ?>
+  </nav>
+  <div class="np-header-actions">
+   <a class="np-icon-btn" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" aria-label="<?php esc_attr_e( 'Search', 'newspulse' ); ?>">⌕</a>
+   <?php $subscribe = get_theme_mod( 'newspulse_subscribe_url', '' ); if ( $subscribe ) : ?><a class="np-subscribe" href="<?php echo esc_url( $subscribe ); ?>"><?php esc_html_e( 'Subscribe', 'newspulse' ); ?></a><?php endif; ?>
+   <button class="np-icon-btn np-menu-toggle" type="button" aria-expanded="false" aria-controls="np-primary-nav" aria-label="<?php esc_attr_e( 'Toggle menu', 'newspulse' ); ?>">☰</button>
+  </div>
+ </div>
+</header>
+<?php if ( get_theme_mod( 'newspulse_ticker_enabled', 1 ) ) : ?>
+<div class="np-ticker"><div class="np-container np-ticker-inner">
+ <span class="np-trending-label"><?php esc_html_e( 'TRENDING', 'newspulse' ); ?></span>
+ <div class="np-ticker-track">
+ <?php $ticker = new WP_Query( array( 'posts_per_page' => 5, 'ignore_sticky_posts' => 1 ) ); if ( $ticker->have_posts() ) : while ( $ticker->have_posts() ) : $ticker->the_post(); ?><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a><?php endwhile; wp_reset_postdata(); else : ?><span><?php esc_html_e( 'Your latest headlines will appear here.', 'newspulse' ); ?></span><?php endif; ?>
+ </div><span class="np-live"><?php esc_html_e( 'LIVE NEWS', 'newspulse' ); ?></span>
+</div></div>
+<?php endif; ?>
