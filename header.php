@@ -19,9 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     <?php if ( get_theme_mod( 'newspulse_site_title_display', 1 ) ) : ?><a class="np-site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></a><?php endif; ?>
     <?php if ( get_theme_mod( 'newspulse_tagline_display', 1 ) && get_bloginfo( 'description' ) ) : ?><span class="np-tagline"><?php bloginfo( 'description' ); ?></span><?php endif; ?>
    </div>  </div>
-  <nav class="np-main-nav" id="np-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'newspulse' ); ?>">
-   <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'wp_page_menu', 'depth' => 3 ) ); ?>
-  </nav>
   <div class="np-header-actions">
    <a class="np-icon-btn" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" aria-label="<?php esc_attr_e( 'Search', 'newspulse' ); ?>">⌕</a>
    <?php $subscribe = get_theme_mod( 'newspulse_subscribe_url', '' ); if ( $subscribe ) : ?><a class="np-subscribe" href="<?php echo esc_url( $subscribe ); ?>"><?php esc_html_e( 'Subscribe', 'newspulse' ); ?></a><?php endif; ?>
@@ -29,6 +26,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
   </div>
  </div>
 </header>
+<div class="np-nav-bar"><div class="np-container">
+ <nav class="np-main-nav" id="np-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'newspulse' ); ?>">
+  <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'wp_page_menu', 'depth' => 3 ) ); ?>
+ </nav>
+</div></div>
 <?php if ( get_theme_mod( 'newspulse_ticker_enabled', 1 ) ) : ?>
 <div class="np-ticker"><div class="np-container np-ticker-inner">
  <span class="np-trending-label"><?php esc_html_e( 'TRENDING', 'newspulse' ); ?></span>
