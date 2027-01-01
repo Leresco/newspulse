@@ -97,7 +97,7 @@ function newspulse_customize_register( $wp_customize ) {
         }
         $wp_customize->add_control( $control[0], $control_args );
     }
-    $wp_customize->add_control( 'newspulse_breadcrumbs', array( 'label' => __( 'Enable Breadcrumb Navigation', 'newspulse' ), 'section' => 'newspulse_options', 'type' => 'checkbox' ) );
+    $wp_customize->add_control( 'newspulse_breadcrumbs', array( 'label' => __( 'Breadcrumb Option: Enable / Disable', 'newspulse' ), 'section' => 'newspulse_options', 'type' => 'checkbox' ) );
     $wp_customize->add_control( 'newspulse_container_width', array( 'label' => __( 'Content Width (1100–1600px)', 'newspulse' ), 'section' => 'newspulse_layout_options', 'type' => 'range', 'input_attrs' => array( 'min' => 1100, 'max' => 1600, 'step' => 20 ) ) );
     $wp_customize->add_control( 'newspulse_sidebar_position', array( 'label' => __( 'Sidebar Position', 'newspulse' ), 'section' => 'newspulse_layout_options', 'type' => 'select', 'choices' => array( 'right' => __( 'Right Sidebar', 'newspulse' ), 'left' => __( 'Left Sidebar', 'newspulse' ) ) ) );
     $font_choices = array( 'Arial, Helvetica, sans-serif' => 'Arial', 'Georgia, serif' => 'Georgia', 'Verdana, Geneva, sans-serif' => 'Verdana', 'Tahoma, Geneva, sans-serif' => 'Tahoma', 'Trebuchet MS, sans-serif' => 'Trebuchet MS', 'Times New Roman, serif' => 'Times New Roman' );
@@ -107,10 +107,10 @@ function newspulse_customize_register( $wp_customize ) {
     $wp_customize->add_section( 'newspulse_sidebar_options', array( 'title' => __( 'Sidebar Options', 'newspulse' ), 'priority' => 38 ) );
     $wp_customize->add_section( 'newspulse_archive_options', array( 'title' => __( 'Archive / Blog Pages Options', 'newspulse' ), 'priority' => 39 ) );
     $wp_customize->add_section( 'newspulse_loader_options', array( 'title' => __( 'Page Loader', 'newspulse' ), 'priority' => 40 ) );
-    $wp_customize->add_control( 'newspulse_secondary_sidebar_position', array( 'label' => __( 'Secondary Sidebar Position', 'newspulse' ), 'section' => 'newspulse_sidebar_options', 'type' => 'select', 'choices' => array( 'left' => __( 'Left', 'newspulse' ), 'right' => __( 'Right', 'newspulse' ) ) ) );
+    $wp_customize->add_control( 'newspulse_secondary_sidebar_position', array( 'label' => __( 'Below Banner Secondary Sidebar Position', 'newspulse' ), 'section' => 'newspulse_sidebar_options', 'type' => 'select', 'choices' => array( 'left' => __( 'Left', 'newspulse' ), 'right' => __( 'Right', 'newspulse' ) ) ) );
     $wp_customize->add_control( 'newspulse_show_sidebar', array( 'label' => __( 'Show Main Sidebar', 'newspulse' ), 'section' => 'newspulse_sidebar_options', 'type' => 'checkbox' ) );
     $wp_customize->add_control( 'newspulse_show_secondary_sidebar', array( 'label' => __( 'Show Secondary Sidebar Widget Area', 'newspulse' ), 'section' => 'newspulse_sidebar_options', 'type' => 'checkbox' ) );
-    $wp_customize->add_control( 'newspulse_archive_layout', array( 'label' => __( 'Archive / Blog Pages Style (Layout)', 'newspulse' ), 'section' => 'newspulse_archive_options', 'type' => 'select', 'choices' => array( 'grid-2' => __( 'Two Column Grid', 'newspulse' ), 'grid-3' => __( 'Three Column Grid', 'newspulse' ), 'grid-4' => __( 'Four Column Grid', 'newspulse' ), 'list' => __( 'List Layout', 'newspulse' ) ) ) );
+    $wp_customize->add_control( 'newspulse_archive_layout', array( 'label' => __( 'Archive / Blog Pages Styles (Layout)', 'newspulse' ), 'section' => 'newspulse_archive_options', 'type' => 'select', 'choices' => array( 'grid-2' => __( 'Two Column Grid', 'newspulse' ), 'grid-3' => __( 'Three Column Grid', 'newspulse' ), 'grid-4' => __( 'Four Column Grid', 'newspulse' ), 'list' => __( 'List Layout', 'newspulse' ) ) ) );
     $wp_customize->add_control( 'newspulse_archive_pagination', array( 'label' => __( 'Archive Pagination', 'newspulse' ), 'section' => 'newspulse_archive_options', 'type' => 'select', 'choices' => array( 'numbered' => __( 'Numbered Pagination', 'newspulse' ), 'infinite' => __( 'Infinite Loader / Load More', 'newspulse' ) ) ) );
     $wp_customize->add_control( 'newspulse_loader_enabled', array( 'label' => __( 'Enable Page Loader', 'newspulse' ), 'section' => 'newspulse_loader_options', 'type' => 'checkbox' ) );
     $wp_customize->add_control( 'newspulse_loader_style', array( 'label' => __( 'Loader Style (7 Styles)', 'newspulse' ), 'section' => 'newspulse_loader_options', 'type' => 'select', 'choices' => array( 'spinner' => '1. Classic Spinner', 'double' => '2. Double Ring', 'dots' => '3. Three Dots', 'bars' => '4. Equalizer Bars', 'pulse' => '5. Pulse', 'ripple' => '6. Ripple', 'logo' => '7. Newspulse Logo' ) ) );
@@ -264,7 +264,11 @@ add_action( 'wp_body_open', 'newspulse_page_loader' );
 function newspulse_load_more_posts() {
     check_ajax_referer( 'newspulse_load_more', 'nonce' );
     $page = max( 1, absint( $_POST['page'] ?? 1 ) );
-    $query = new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish', 'paged' => $page, 'posts_per_page' => get_option( 'posts_per_page' ), 'ignore_sticky_posts' => 1 ) );
+    $allowed_vars = array( 's', 'cat', 'category_name', 'tag', 'tag_id', 'author', 'year', 'monthnum', 'day', 'post_type' );
+    $context = json_decode( wp_unslash( $_POST['query_vars'] ?? '{}' ), true );
+    if ( ! is_array( $context ) ) { $context = array(); }
+    $context = array_intersect_key( $context, array_flip( $allowed_vars ) );
+    $query = new WP_Query( array_merge( $context, array( 'post_type' => 'post', 'post_status' => 'publish', 'paged' => $page, 'posts_per_page' => get_option( 'posts_per_page' ), 'ignore_sticky_posts' => 1 ) ) );
     ob_start();
     while ( $query->have_posts() ) { $query->the_post(); ?>
       <article <?php post_class( 'np-post-card' ); ?>><a class="np-post-thumb" href="<?php the_permalink(); ?>"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'newspulse-card' ); } ?></a><div class="np-post-content"><span class="np-category"><?php echo esc_html( newspulse_category_name() ); ?></span><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html( newspulse_excerpt() ); ?></p><?php newspulse_post_meta(); ?></div></article>
@@ -278,7 +282,9 @@ add_action( 'wp_ajax_nopriv_newspulse_load_more', 'newspulse_load_more_posts' );
 function newspulse_load_more_button() {
     global $wp_query;
     if ( 'infinite' === get_theme_mod( 'newspulse_archive_pagination', 'numbered' ) && $wp_query->max_num_pages > 1 ) {
-        echo '<div class="np-load-more-wrap"><button class="np-load-more" type="button" data-page="2">' . esc_html__( 'Load More Posts', 'newspulse' ) . '</button></div>';
+        $allowed_vars = array( 's', 'cat', 'category_name', 'tag', 'tag_id', 'author', 'year', 'monthnum', 'day', 'post_type' );
+        $query_context = array_intersect_key( $wp_query->query_vars, array_flip( $allowed_vars ) );
+        echo '<div class="np-load-more-wrap"><button class="np-load-more" type="button" data-page="2" data-query="' . esc_attr( wp_json_encode( $query_context ) ) . '">' . esc_html__( 'Load More Posts', 'newspulse' ) . '</button></div>';
     } else { echo '<div class="np-pagination">'; the_posts_pagination(); echo '</div>'; }
 }
 
