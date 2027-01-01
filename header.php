@@ -45,3 +45,5 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  </div></div><?php wp_reset_postdata(); ?><span class="np-live"><?php esc_html_e( 'LIVE NEWS', 'newspulse' ); ?></span>
 </div></div>
 <?php endif; ?>
+
+<?php newspulse_breadcrumbs(); ?>
