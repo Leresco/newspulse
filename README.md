@@ -11,7 +11,14 @@ Newspulse is a responsive news and magazine WordPress theme inspired by the supp
 - Featured homepage lead story and four supporting headlines
 - Politics, Business, Technology and World category shortcuts
 - Featured article cards with thumbnails, excerpts, dates and estimated reading time
-- Main sidebar and three footer widget areas
+- Main sidebar, four footer widget areas and a dedicated homepage Posts Grid Section
+- 12 magazine widgets: Author Info, Express List, Featured Posts (limited), Grid Posts, Latest Posts, List Posts, Most Read, Posts Carousel, Posts Tab, Slider, Tab Filter and Social Links
+- Breadcrumb navigation with an on/off setting
+- Typography controls for body and heading fonts plus base font size
+- Layout controls for content width and left/right sidebar placement
+- Live WordPress Customizer preview for supported theme settings
+- Most Read widget powered by article view counts
+- Responsive widget grids, post lists, carousels and tab panels
 - Customizer controls for tagline visibility, ticker visibility, subscribe URL, footer copyright and homepage hero text
 - WordPress featured images, custom image sizes, menus and translation-ready strings
 - Accessible mobile navigation with keyboard escape support
@@ -21,14 +28,14 @@ Newspulse is a responsive news and magazine WordPress theme inspired by the supp
 1. Open the repository on GitHub and choose **Code → Download ZIP**.
 2. In WordPress, open **Appearance → Themes → Add New → Upload Theme**.
 3. Upload the downloaded ZIP and activate **Newspulse**.
-4. Open **Appearance → Customize → Newspulse Theme Options** to configure the ticker, tagline, subscribe link, homepage hero text and footer copyright.
+4. Open **Appearance → Customize** to configure Newspulse Theme Options, Layout Options and Typography Options. Changes can be previewed in the live Customizer.
 5. Add your logo under **Appearance → Customize → Site Identity**.
 6. Create a menu under **Appearance → Menus** and assign it to **Primary Navigation**.
 7. Add featured images to posts. The homepage automatically uses the newest posts for its lead, side stories and featured article cards.
 
 ## Recommended setup
 
-Create categories named **Politics**, **Business**, **Technology** and **World**. Publish at least five posts with featured images for the homepage to resemble the reference design. Create pages such as About Us, Contact Us, Disclaimer, Privacy Policy and Terms and Conditions, then add footer widgets under **Appearance → Widgets**.
+Create categories named **Politics**, **Business**, **Technology** and **World**. Publish at least five posts with featured images for the homepage to resemble the reference design. Create pages such as About Us, Contact Us, Disclaimer, Privacy Policy and Terms and Conditions, then add widgets under **Appearance → Widgets**. Use the **Posts Grid Section** area for homepage magazine blocks and the four Footer Columns for footer content.
 
 ## Requirements
 
