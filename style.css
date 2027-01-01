@@ -221,3 +221,22 @@ Tags: news, blog, entertainment, one-column, two-columns, three-columns, custom-
 .np-ticker-track a.np-trending-story:after{display:none}
 .np-ticker-track .np-trending-story:after{content:"";display:block;height:28px;border-right:1px solid #c9ced7;margin-left:0}
 @media(max-width:760px){.np-ticker-inner{gap:9px}.np-trending-label{font-size:10px;padding:5px 8px}.np-live{font-size:10px}.np-ticker-track .np-trending-story{min-width:185px}.np-ticker-track .np-trending-thumb{width:46px;height:35px;flex-basis:46px}}
+
+
+/* Visitor story submission page */
+.np-story-submit{max-width:850px;margin:28px auto;padding:30px;background:#fff;border:1px solid var(--np-line);border-radius:12px;box-shadow:var(--np-shadow)}
+.np-story-intro{font-size:16px;line-height:1.7;color:var(--np-muted);margin:0 0 24px}
+.np-story-form p{margin:0 0 18px}
+.np-story-form label{display:block;margin:0 0 8px;font-weight:700;color:var(--np-ink)}
+.np-story-form label span{color:var(--np-red)}
+.np-story-form input,.np-story-form textarea{display:block;width:100%;padding:13px 14px;border:1px solid #d7dce3;border-radius:7px;background:#fff;color:var(--np-ink);font:inherit;outline:none}
+.np-story-form input:focus,.np-story-form textarea:focus{border-color:var(--np-red);box-shadow:0 0 0 3px rgba(200,32,43,.1)}
+.np-story-form textarea{min-height:220px;resize:vertical}
+.np-story-submit-button button{border:0;border-radius:7px;padding:14px 22px;background:var(--np-red);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.np-story-submit-button button:hover{background:var(--np-navy)}
+.np-story-notice{font-size:13px;color:var(--np-muted);line-height:1.6}
+.np-story-success{margin:0 0 20px;padding:14px 16px;border-left:4px solid #16834a;background:#edf8f1;color:#145c36;border-radius:5px;line-height:1.6}
+.np-story-errors{margin:0 0 20px;padding:12px 16px;background:#fff1f1;color:#9f1d25;border-radius:5px}
+.np-story-errors ul{margin:0;padding-left:20px}
+.np-story-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:600px){.np-story-submit{padding:20px 16px;margin:18px auto}.np-story-submit-button button{width:100%}}
