@@ -60,7 +60,7 @@ if ( $slider_enabled ) :
  <div class="np-section-heading"><h2><?php esc_html_e( 'Featured Articles', 'newspulse' ); ?></h2><a class="np-view-all" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/' ) ); ?>"><?php esc_html_e( 'View All  ›', 'newspulse' ); ?></a></div>
  <div class="np-post-grid">
  <?php if ( $featured ) : foreach ( $featured as $article ) : $cats = get_the_category( $article->ID ); ?>
- <article class="np-post-card"><a class="np-post-thumb" href="<?php echo esc_url( get_permalink( $article ) ); ?>"><?php if ( has_post_thumbnail( $article ) ) { echo get_the_post_thumbnail( $article, 'newspulse-card' ); } else { ?><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=640&q=80" alt="<?php esc_attr_e( 'News article', 'newspulse' ); ?>"><?php } ?></a><div class="np-post-content"><h3><a href="<?php echo esc_url( get_permalink( $article ) ); ?>"><?php echo esc_html( get_the_title( $article ) ); ?></a></h3><p><?php echo esc_html( wp_trim_words( get_the_excerpt( $article ), 19 ) ); ?></p><div class="np-meta"><time><?php echo esc_html( get_the_date( '', $article ) ); ?></time><span>•</span><span><?php echo esc_html( newspulse_reading_time_for_post( $article->ID ) ); ?> min read</span></div></div></article>
+ <article class="np-post-card"><a class="np-post-thumb" href="<?php echo esc_url( get_permalink( $article ) ); ?>"><?php if ( has_post_thumbnail( $article ) ) { echo get_the_post_thumbnail( $article, 'newspulse-card' ); } else { ?><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=640&q=80" alt="<?php esc_attr_e( 'News article', 'newspulse' ); ?>"><?php } ?></a><div class="np-post-content"><span class="np-category"><?php echo esc_html( $cats ? $cats[0]->name : __( 'News', 'newspulse' ) ); ?></span><h3><a href="<?php echo esc_url( get_permalink( $article ) ); ?>"><?php echo esc_html( get_the_title( $article ) ); ?></a></h3><p><?php echo esc_html( wp_trim_words( get_the_excerpt( $article ), 24 ) ); ?></p><div class="np-meta"><time><?php echo esc_html( get_the_date( '', $article ) ); ?></time><span>•</span><span><?php echo esc_html( get_the_author_meta( 'display_name', $article->post_author ) ); ?></span><span>•</span><span><?php echo esc_html( newspulse_reading_time_for_post( $article->ID ) ); ?> min read</span></div><a class="np-card-read-more" href="<?php echo esc_url( get_permalink( $article ) ); ?>"><?php esc_html_e( 'Read More', 'newspulse' ); ?> <span aria-hidden="true">›</span></a></div></article>
  <?php endforeach; else : ?><p><?php esc_html_e( 'Publish news articles to populate this section.', 'newspulse' ); ?></p><?php endif; ?>
  </div>
 </div></section>
@@ -90,9 +90,11 @@ $recent_query = new WP_Query( array(
      <?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'newspulse-card' ); } else { ?><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=640&q=80" alt="<?php esc_attr_e( 'News article', 'newspulse' ); ?>"><?php } ?>
     </a>
     <div class="np-post-content">
+     <span class="np-category"><?php echo esc_html( newspulse_category_name() ); ?></span>
      <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-     <p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 19 ) ); ?></p>
-     <div class="np-meta"><time><?php echo esc_html( get_the_date() ); ?></time><span>•</span><span><?php echo esc_html( newspulse_reading_time() ); ?> min read</span></div>
+     <p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 24 ) ); ?></p>
+     <div class="np-meta"><time><?php echo esc_html( get_the_date() ); ?></time><span>•</span><span><?php echo esc_html( get_the_author() ); ?></span><span>•</span><span><?php echo esc_html( newspulse_reading_time() ); ?> min read</span></div>
+     <a class="np-card-read-more" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read More', 'newspulse' ); ?> <span aria-hidden="true">›</span></a>
     </div>
    </article>
    <?php endwhile; ?>
