@@ -37,10 +37,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  <?php $ticker = new WP_Query( array( 'posts_per_page' => 8, 'ignore_sticky_posts' => 1 ) ); ?>
  <div class="np-ticker-window"><div class="np-ticker-track">
   <div class="np-ticker-group">
-   <?php if ( $ticker->have_posts() ) : while ( $ticker->have_posts() ) : $ticker->the_post(); ?><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a><?php endwhile; else : ?><span><?php esc_html_e( 'Your latest headlines will appear here.', 'newspulse' ); ?></span><?php endif; ?>
+   <?php if ( $ticker->have_posts() ) : while ( $ticker->have_posts() ) : $ticker->the_post(); ?><a class="np-trending-story" href="<?php the_permalink(); ?>"><span class="np-trending-thumb"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( "thumbnail" ); } else { ?><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=160&q=75" alt=""><?php } ?></span><span class="np-trending-title"><?php the_title(); ?></span></a><?php endwhile; else : ?><span><?php esc_html_e( 'Your latest headlines will appear here.', 'newspulse' ); ?></span><?php endif; ?>
   </div>
   <div class="np-ticker-group" aria-hidden="true">
-   <?php if ( $ticker->have_posts() ) : $ticker->rewind_posts(); while ( $ticker->have_posts() ) : $ticker->the_post(); ?><span><?php the_title(); ?></span><?php endwhile; endif; ?>
+   <?php if ( $ticker->have_posts() ) : $ticker->rewind_posts(); while ( $ticker->have_posts() ) : $ticker->the_post(); ?><span class="np-trending-story"><span class="np-trending-thumb"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( "thumbnail" ); } else { ?><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=160&q=75" alt=""><?php } ?></span><span class="np-trending-title"><?php the_title(); ?></span></span><?php endwhile; endif; ?>
   </div>
  </div></div><?php wp_reset_postdata(); ?><span class="np-live"><?php esc_html_e( 'LIVE NEWS', 'newspulse' ); ?></span>
 </div></div>
