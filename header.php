@@ -33,8 +33,14 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <?php if ( get_theme_mod( 'newspulse_ticker_enabled', 1 ) ) : ?>
 <div class="np-ticker"><div class="np-container np-ticker-inner">
  <span class="np-trending-label"><?php esc_html_e( 'TRENDING', 'newspulse' ); ?></span>
- <div class="np-ticker-track">
- <?php $ticker = new WP_Query( array( 'posts_per_page' => 5, 'ignore_sticky_posts' => 1 ) ); if ( $ticker->have_posts() ) : while ( $ticker->have_posts() ) : $ticker->the_post(); ?><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a><?php endwhile; wp_reset_postdata(); else : ?><span><?php esc_html_e( 'Your latest headlines will appear here.', 'newspulse' ); ?></span><?php endif; ?>
- </div><span class="np-live"><?php esc_html_e( 'LIVE NEWS', 'newspulse' ); ?></span>
+ <?php $ticker = new WP_Query( array( 'posts_per_page' => 8, 'ignore_sticky_posts' => 1 ) ); ?>
+ <div class="np-ticker-window"><div class="np-ticker-track">
+  <div class="np-ticker-group">
+   <?php if ( $ticker->have_posts() ) : while ( $ticker->have_posts() ) : $ticker->the_post(); ?><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a><?php endwhile; else : ?><span><?php esc_html_e( 'Your latest headlines will appear here.', 'newspulse' ); ?></span><?php endif; ?>
+  </div>
+  <div class="np-ticker-group" aria-hidden="true">
+   <?php if ( $ticker->have_posts() ) : $ticker->rewind_posts(); while ( $ticker->have_posts() ) : $ticker->the_post(); ?><span><?php the_title(); ?></span><?php endwhile; endif; ?>
+  </div>
+ </div></div><?php wp_reset_postdata(); ?><span class="np-live"><?php esc_html_e( 'LIVE NEWS', 'newspulse' ); ?></span>
 </div></div>
 <?php endif; ?>
