@@ -53,3 +53,16 @@ Create categories named **Politics**, **Business**, **Technology** and **World**
 - Theme slug: `newspulse`
 - Text domain: `newspulse`
 - Main stylesheet: `style.css`
+
+
+## Visitor story submissions
+
+Newspulse automatically creates a public **Submit a Story** page at `/submit-story/`. Visitors can submit a headline, their name, email address and story text without creating an account.
+
+- Submissions are always saved as **Pending** WordPress posts. They are never published automatically.
+- Administrators receive an email notification when a story is submitted.
+- Review submissions in **Dashboard → Posts → All Posts → Pending**. Edit the story if needed, then publish it when approved.
+- The submitter's name and email are saved in the post's custom fields / post meta.
+- The form includes nonce validation and a basic honeypot spam check.
+
+If you delete the page, Newspulse will recreate it on a later page load. You can also place the shortcode `[newspulse_submit_story]` on another page.
