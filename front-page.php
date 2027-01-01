@@ -116,5 +116,39 @@ $recent_query = new WP_Query( array(
  </div>
 </section>
 <?php wp_reset_postdata(); ?>
+<?php
+// A final discovery section showing published stories not already shown above.
+$missed_excluded_ids = array_unique( array_merge( $featured_ids, wp_list_pluck( $recent_query->posts, 'ID' ) ) );
+$missed_query = new WP_Query( array(
+    'post_type'           => 'post',
+    'post_status'         => 'publish',
+    'posts_per_page'      => 6,
+    'post__not_in'        => $missed_excluded_ids,
+    'ignore_sticky_posts' => 1,
+) );
+?>
+<?php if ( $missed_query->have_posts() ) : ?>
+<section class="np-section np-missed-section">
+ <div class="np-container">
+  <div class="np-section-heading"><h2><?php esc_html_e( 'You May Have Missed', 'newspulse' ); ?></h2><span class="np-slider-hint"><?php esc_html_e( 'More stories worth reading', 'newspulse' ); ?></span></div>
+  <div class="np-post-grid">
+   <?php while ( $missed_query->have_posts() ) : $missed_query->the_post(); ?>
+   <article class="np-post-card">
+    <a class="np-post-thumb" href="<?php the_permalink(); ?>">
+     <?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'newspulse-card' ); } else { ?><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=640&q=80" alt="<?php esc_attr_e( 'News article', 'newspulse' ); ?>"><?php } ?>
+    </a>
+    <div class="np-post-content">
+     <span class="np-category"><?php echo esc_html( newspulse_category_name() ); ?></span>
+     <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+     <p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 24 ) ); ?></p>
+     <div class="np-meta"><time><?php echo esc_html( get_the_date() ); ?></time><span>•</span><span><?php echo esc_html( get_the_author() ); ?></span><span>•</span><span><?php echo esc_html( newspulse_reading_time() ); ?> min read</span></div>
+     <a class="np-card-read-more" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read More', 'newspulse' ); ?> <span aria-hidden="true">›</span></a>
+    </div>
+   </article>
+   <?php endwhile; ?>
+  </div>
+ </div>
+</section>
+<?php endif; wp_reset_postdata(); ?>
 </main>
 <?php get_footer(); ?>
