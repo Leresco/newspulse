@@ -14,7 +14,12 @@ Newspulse is a responsive news and magazine WordPress theme inspired by the supp
 - Main sidebar, four footer widget areas and a dedicated homepage Posts Grid Section
 - 12 magazine widgets: Author Info, Express List, Featured Posts (limited), Grid Posts, Latest Posts, List Posts, Most Read, Posts Carousel, Posts Tab, Slider, Tab Filter and Social Links
 - Breadcrumb navigation with an on/off setting
-- Typography controls for body and heading fonts plus base font size
+- Separate Header and Body Font Family controls plus base font size
+- Below Banner Primary and Secondary widget areas with configurable secondary area position
+- Sidebar Options to show or hide the main and secondary sidebar areas
+- Seven selectable page loader animations: spinner, double ring, dots, bars, pulse, ripple and Newspulse logo
+- Archive / Blog layout choices: two-column, three-column, four-column grid or list view
+- Numbered archive pagination or AJAX Load More / infinite-style pagination
 - Layout controls for content width and left/right sidebar placement
 - Live WordPress Customizer preview for supported theme settings
 - Most Read widget powered by article view counts
@@ -28,7 +33,7 @@ Newspulse is a responsive news and magazine WordPress theme inspired by the supp
 1. Open the repository on GitHub and choose **Code → Download ZIP**.
 2. In WordPress, open **Appearance → Themes → Add New → Upload Theme**.
 3. Upload the downloaded ZIP and activate **Newspulse**.
-4. Open **Appearance → Customize** to configure Newspulse Theme Options, Layout Options and Typography Options. Changes can be previewed in the live Customizer.
+4. Open **Appearance → Customize** to configure Newspulse Theme Options, Layout Options, Typography Options, Sidebar Options, Archive / Blog Pages Options and Page Loader. Changes can be previewed in the live Customizer.
 5. Add your logo under **Appearance → Customize → Site Identity**.
 6. Create a menu under **Appearance → Menus** and assign it to **Primary Navigation**.
 7. Add featured images to posts. The homepage automatically uses the newest posts for its lead, side stories and featured article cards.
