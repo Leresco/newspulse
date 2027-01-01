@@ -61,6 +61,9 @@ if ( $slider_enabled ) :
  <?php endforeach; else : ?><p><?php esc_html_e( 'Publish news articles to populate this section.', 'newspulse' ); ?></p><?php endif; ?>
  </div>
 </div></section>
+<?php if ( is_active_sidebar( 'posts-grid-section' ) ) : ?>
+<?php dynamic_sidebar( 'posts-grid-section' ); ?>
+<?php endif; ?>
 <?php
 // Show additional recent posts below the featured stories, without repeating them.
 $featured_ids = wp_list_pluck( $all, 'ID' );
