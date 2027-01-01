@@ -44,6 +44,7 @@ add_action( 'widgets_init', 'newspulse_widgets_init' );
 function newspulse_customize_register( $wp_customize ) {
     $wp_customize->add_section( 'newspulse_options', array( 'title' => __( 'Newspulse Theme Options', 'newspulse' ), 'priority' => 35 ) );
     $settings = array(
+        'newspulse_site_title_display' => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
         'newspulse_tagline_display' => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
         'newspulse_subscribe_url'   => array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ),
         'newspulse_ticker_enabled'  => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
@@ -56,7 +57,8 @@ function newspulse_customize_register( $wp_customize ) {
     );
     foreach ( $settings as $id => $args ) { $wp_customize->add_setting( $id, $args ); }
     $controls = array(
-        array( 'newspulse_tagline_display', __( 'Show site description in header', 'newspulse' ), 'checkbox' ),
+        array( 'newspulse_site_title_display', __( 'Show site title in header', 'newspulse' ), 'checkbox' ),
+        array( 'newspulse_tagline_display', __( 'Show tagline / site description in header', 'newspulse' ), 'checkbox' ),
         array( 'newspulse_subscribe_url', __( 'Subscribe button URL', 'newspulse' ), 'url' ),
         array( 'newspulse_ticker_enabled', __( 'Show breaking news ticker', 'newspulse' ), 'checkbox' ),
         array( 'newspulse_footer_text', __( 'Footer copyright text', 'newspulse' ), 'text' ),
