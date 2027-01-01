@@ -44,3 +44,15 @@ Tags: news, blog, entertainment, one-column, two-columns, three-columns, custom-
 @keyframes npSlideIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.np-slide,.np-slide.is-active{grid-template-columns:1fr}.np-slider-track{min-height:0}.np-slide-image,.np-slide-image img{min-height:210px;height:210px}.np-slide-copy{padding:22px}.np-slide-copy h3{font-size:25px}.np-slider-section{padding-top:22px}}
 @media(prefers-reduced-motion:reduce){.np-slide.is-active{animation:none}}
+
+
+/* Moving Trending ticker */
+.np-ticker-window{flex:1;min-width:0;overflow:hidden;position:relative}
+.np-ticker-track{display:flex;width:max-content;align-items:center;overflow:visible;white-space:nowrap;animation:npTickerScroll 32s linear infinite}
+.np-ticker-group{display:flex;align-items:center;flex:none;gap:28px;padding-right:28px}
+.np-ticker-group a,.np-ticker-group span{font-size:13px;color:#263143;white-space:nowrap}
+.np-ticker-group a:after,.np-ticker-group span:after{content:"";display:inline-block;height:13px;border-right:1px solid #c9ced7;margin-left:28px;vertical-align:middle}
+.np-ticker:hover .np-ticker-track,.np-ticker:focus-within .np-ticker-track{animation-play-state:paused}
+@keyframes npTickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){.np-ticker-track{animation-duration:25s}.np-ticker-group{gap:16px;padding-right:16px}.np-ticker-group a,.np-ticker-group span{font-size:12px}.np-ticker-group a:after,.np-ticker-group span:after{margin-left:16px}}
+@media(prefers-reduced-motion:reduce){.np-ticker-track{animation:none;width:100%;overflow-x:auto}.np-ticker-group[aria-hidden="true"]{display:none}}
