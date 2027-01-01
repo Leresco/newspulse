@@ -20,13 +20,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     <?php if ( get_theme_mod( 'newspulse_tagline_display', 1 ) && get_bloginfo( 'description' ) ) : ?><span class="np-tagline"><?php bloginfo( 'description' ); ?></span><?php endif; ?>
    </div>  </div>
   <div class="np-header-actions">
-   <a class="np-icon-btn" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" aria-label="<?php esc_attr_e( 'Search', 'newspulse' ); ?>">⌕</a>
    <?php $subscribe = get_theme_mod( 'newspulse_subscribe_url', '' ); if ( $subscribe ) : ?><a class="np-subscribe" href="<?php echo esc_url( $subscribe ); ?>"><?php esc_html_e( 'Subscribe', 'newspulse' ); ?></a><?php endif; ?>
    <button class="np-icon-btn np-menu-toggle" type="button" aria-expanded="false" aria-controls="np-primary-nav" aria-label="<?php esc_attr_e( 'Toggle menu', 'newspulse' ); ?>">☰</button>
   </div>
  </div>
 </header>
-<div class="np-nav-bar"><div class="np-container">
+<div class="np-nav-bar"><div class="np-container np-nav-inner">
+ <div class="np-nav-search"><?php get_search_form(); ?></div>
  <nav class="np-main-nav" id="np-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'newspulse' ); ?>">
   <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'wp_page_menu', 'depth' => 3 ) ); ?>
  </nav>
