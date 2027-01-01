@@ -26,6 +26,33 @@ $featured = array_slice( $all, 1, $featured_count );
  <?php $items = array( array( 'Politics', '▤' ), array( 'Business', '▣' ), array( 'Technology', '▱' ), array( 'World', '◎' ) ); foreach ( $items as $item ) : $cat = get_category_by_slug( sanitize_title( $item[0] ) ); ?><a href="<?php echo esc_url( $cat ? get_category_link( $cat->term_id ) : home_url( '/?s=' . rawurlencode( $item[0] ) ) ); ?>"><span class="np-category-icon"><?php echo esc_html( $item[1] ); ?></span><?php echo esc_html( $item[0] ); ?></a><?php endforeach; ?>
  </nav>
 </div></section>
+<?php
+$slider_enabled = (bool) get_theme_mod( 'newspulse_slider_enabled', 1 );
+$slider_count = absint( get_theme_mod( 'newspulse_slider_count', 5 ) );
+$slider_count = max( 2, min( 8, $slider_count ) );
+if ( $slider_enabled ) :
+    $slider_query = new WP_Query( array( 'posts_per_page' => $slider_count, 'ignore_sticky_posts' => 1 ) );
+    if ( $slider_query->have_posts() ) :
+?>
+<section class="np-slider-section" aria-label="<?php esc_attr_e( 'Featured news slider', 'newspulse' ); ?>">
+ <div class="np-container">
+  <div class="np-section-heading"><h2><?php esc_html_e( 'Featured News', 'newspulse' ); ?></h2><span class="np-slider-hint"><?php esc_html_e( 'Top stories', 'newspulse' ); ?></span></div>
+  <div class="np-news-slider" data-np-slider>
+   <div class="np-slider-track">
+    <?php $slide_index = 0; while ( $slider_query->have_posts() ) : $slider_query->the_post(); ?>
+    <article class="np-slide<?php echo 0 === $slide_index ? ' is-active' : ''; ?>" aria-hidden="<?php echo 0 === $slide_index ? 'false' : 'true'; ?>">
+     <a class="np-slide-image" href="<?php the_permalink(); ?>">
+      <?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'newspulse-featured' ); } else { ?><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1100&q=85" alt="<?php esc_attr_e( 'News story', 'newspulse' ); ?>"><?php } ?>
+     </a>
+     <div class="np-slide-copy"><span class="np-kicker"><?php echo esc_html( newspulse_category_name() ); ?></span><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 26 ) ); ?></p><div class="np-meta"><time><?php echo esc_html( get_the_date() ); ?></time><span>•</span><span><?php echo esc_html( newspulse_reading_time() ); ?> min read</span></div><a class="np-button np-slide-link" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read Story', 'newspulse' ); ?></a></div>
+    </article>
+    <?php $slide_index++; endwhile; wp_reset_postdata(); ?>
+   </div>
+   <div class="np-slider-controls"><button type="button" class="np-slider-arrow np-slider-prev" aria-label="<?php esc_attr_e( 'Previous story', 'newspulse' ); ?>">&#8592;</button><div class="np-slider-dots" aria-label="<?php esc_attr_e( 'Choose a story', 'newspulse' ); ?>"></div><button type="button" class="np-slider-arrow np-slider-next" aria-label="<?php esc_attr_e( 'Next story', 'newspulse' ); ?>">&#8594;</button></div>
+  </div>
+ </div>
+</section>
+<?php endif; endif; ?>
 <section class="np-section"><div class="np-container">
  <div class="np-section-heading"><h2><?php esc_html_e( 'Featured Articles', 'newspulse' ); ?></h2><a class="np-view-all" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/' ) ); ?>"><?php esc_html_e( 'View All  ›', 'newspulse' ); ?></a></div>
  <div class="np-post-grid">
