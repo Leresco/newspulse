@@ -51,6 +51,8 @@ function newspulse_customize_register( $wp_customize ) {
         'newspulse_hero_title'      => array( 'default' => __( 'Breaking News & Timely Updates', 'newspulse' ), 'sanitize_callback' => 'sanitize_text_field' ),
         'newspulse_hero_text'       => array( 'default' => __( 'Stay informed with the latest headlines, expert analysis, and real-time updates from around the globe.', 'newspulse' ), 'sanitize_callback' => 'sanitize_textarea_field' ),
         'newspulse_featured_count'  => array( 'default' => 4, 'sanitize_callback' => 'absint' ),
+        'newspulse_slider_enabled'  => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
+        'newspulse_slider_count'    => array( 'default' => 5, 'sanitize_callback' => 'absint' ),
     );
     foreach ( $settings as $id => $args ) { $wp_customize->add_setting( $id, $args ); }
     $controls = array(
@@ -61,11 +63,16 @@ function newspulse_customize_register( $wp_customize ) {
         array( 'newspulse_hero_title', __( 'Homepage hero heading', 'newspulse' ), 'text' ),
         array( 'newspulse_hero_text', __( 'Homepage hero description', 'newspulse' ), 'textarea' ),
         array( 'newspulse_featured_count', __( 'Number of Featured Articles (2–12)', 'newspulse' ), 'number' ),
+        array( 'newspulse_slider_enabled', __( 'Enable Featured News Slider', 'newspulse' ), 'checkbox' ),
+        array( 'newspulse_slider_count', __( 'Slider Stories (2–8)', 'newspulse' ), 'number' ),
     );
     foreach ( $controls as $control ) {
         $control_args = array( 'label' => $control[1], 'section' => 'newspulse_options', 'type' => $control[2] );
         if ( 'newspulse_featured_count' === $control[0] ) {
             $control_args['input_attrs'] = array( 'min' => 2, 'max' => 12, 'step' => 1 );
+        }
+        if ( 'newspulse_slider_count' === $control[0] ) {
+            $control_args['input_attrs'] = array( 'min' => 2, 'max' => 8, 'step' => 1 );
         }
         $wp_customize->add_control( $control[0], $control_args );
     }
