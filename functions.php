@@ -35,6 +35,8 @@ add_action( 'wp_enqueue_scripts', 'newspulse_assets' );
 
 function newspulse_widgets_init() {
     register_sidebar( array( 'name' => __( 'Main Sidebar', 'newspulse' ), 'id' => 'sidebar-1', 'description' => __( 'Widgets beside article and archive content.', 'newspulse' ), 'before_widget' => '<section id="%1$s" class="np-widget widget %2$s">', 'after_widget' => '</section>', 'before_title' => '<h2 class="np-widget-title">', 'after_title' => '</h2>' ) );
+    register_sidebar( array( 'name' => __( 'Below Banner Primary Widgets Area', 'newspulse' ), 'id' => 'below-banner-primary', 'description' => __( 'Main widget area directly below the homepage banner.', 'newspulse' ), 'before_widget' => '<section class="np-widget widget %2$s">', 'after_widget' => '</section>', 'before_title' => '<h2 class="np-widget-title">', 'after_title' => '</h2>' ) );
+    register_sidebar( array( 'name' => __( 'Below Banner Secondary Widgets Area', 'newspulse' ), 'id' => 'below-banner-secondary', 'description' => __( 'Secondary widget area beside or below the primary area.', 'newspulse' ), 'before_widget' => '<section class="np-widget widget %2$s">', 'after_widget' => '</section>', 'before_title' => '<h2 class="np-widget-title">', 'after_title' => '</h2>' ) );
     register_sidebar( array( 'name' => __( 'Posts Grid Section', 'newspulse' ), 'id' => 'posts-grid-section', 'description' => __( 'Homepage widget area for post grid and magazine widgets.', 'newspulse' ), 'before_widget' => '<section id="%1$s" class="np-section np-home-widget widget %2$s"><div class="np-container">', 'after_widget' => '</div></section>', 'before_title' => '<div class="np-section-heading"><h2 class="np-widget-title">', 'after_title' => '</h2></div>' ) );
     register_sidebar( array( 'name' => __( 'Footer Column 1', 'newspulse' ), 'id' => 'footer-1', 'before_widget' => '<div class="np-footer-widget">', 'after_widget' => '</div>', 'before_title' => '<h3>', 'after_title' => '</h3>' ) );
     register_sidebar( array( 'name' => __( 'Footer Column 2', 'newspulse' ), 'id' => 'footer-2', 'before_widget' => '<div class="np-footer-widget">', 'after_widget' => '</div>', 'before_title' => '<h3>', 'after_title' => '</h3>' ) );
@@ -64,6 +66,13 @@ function newspulse_customize_register( $wp_customize ) {
         'newspulse_body_font' => array( 'default' => 'Arial, Helvetica, sans-serif', 'sanitize_callback' => 'sanitize_text_field' ),
         'newspulse_heading_font' => array( 'default' => 'Georgia, serif', 'sanitize_callback' => 'sanitize_text_field' ),
         'newspulse_base_font_size' => array( 'default' => 15, 'sanitize_callback' => 'absint' ),
+        'newspulse_secondary_sidebar_position' => array( 'default' => 'right', 'sanitize_callback' => 'sanitize_key' ),
+        'newspulse_show_sidebar' => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
+        'newspulse_show_secondary_sidebar' => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
+        'newspulse_loader_enabled' => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
+        'newspulse_loader_style' => array( 'default' => 'spinner', 'sanitize_callback' => 'sanitize_key' ),
+        'newspulse_archive_layout' => array( 'default' => 'grid-3', 'sanitize_callback' => 'sanitize_key' ),
+        'newspulse_archive_pagination' => array( 'default' => 'numbered', 'sanitize_callback' => 'sanitize_key' ),
     );
     foreach ( $settings as $id => $args ) { $wp_customize->add_setting( $id, $args ); }
     $controls = array(
@@ -95,6 +104,18 @@ function newspulse_customize_register( $wp_customize ) {
     $wp_customize->add_control( 'newspulse_body_font', array( 'label' => __( 'Body Font Family', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'select', 'choices' => $font_choices ) );
     $wp_customize->add_control( 'newspulse_heading_font', array( 'label' => __( 'Heading Font Family', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'select', 'choices' => $font_choices ) );
     $wp_customize->add_control( 'newspulse_base_font_size', array( 'label' => __( 'Base Font Size (13–19px)', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'range', 'input_attrs' => array( 'min' => 13, 'max' => 19, 'step' => 1 ) ) );
+    $wp_customize->add_control( 'newspulse_heading_font', array( 'label' => __( 'Choose Header Font Family', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'select', 'choices' => $font_choices ) );
+    $wp_customize->add_control( 'newspulse_body_font', array( 'label' => __( 'Choose Body Font Family', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'select', 'choices' => $font_choices ) );
+    $wp_customize->add_section( 'newspulse_sidebar_options', array( 'title' => __( 'Sidebar Options', 'newspulse' ), 'priority' => 38 ) );
+    $wp_customize->add_section( 'newspulse_archive_options', array( 'title' => __( 'Archive / Blog Pages Options', 'newspulse' ), 'priority' => 39 ) );
+    $wp_customize->add_section( 'newspulse_loader_options', array( 'title' => __( 'Page Loader', 'newspulse' ), 'priority' => 40 ) );
+    $wp_customize->add_control( 'newspulse_secondary_sidebar_position', array( 'label' => __( 'Secondary Sidebar Position', 'newspulse' ), 'section' => 'newspulse_sidebar_options', 'type' => 'select', 'choices' => array( 'left' => __( 'Left', 'newspulse' ), 'right' => __( 'Right', 'newspulse' ) ) ) );
+    $wp_customize->add_control( 'newspulse_show_sidebar', array( 'label' => __( 'Show Main Sidebar', 'newspulse' ), 'section' => 'newspulse_sidebar_options', 'type' => 'checkbox' ) );
+    $wp_customize->add_control( 'newspulse_show_secondary_sidebar', array( 'label' => __( 'Show Secondary Sidebar Widget Area', 'newspulse' ), 'section' => 'newspulse_sidebar_options', 'type' => 'checkbox' ) );
+    $wp_customize->add_control( 'newspulse_archive_layout', array( 'label' => __( 'Archive / Blog Pages Style (Layout)', 'newspulse' ), 'section' => 'newspulse_archive_options', 'type' => 'select', 'choices' => array( 'grid-2' => __( 'Two Column Grid', 'newspulse' ), 'grid-3' => __( 'Three Column Grid', 'newspulse' ), 'grid-4' => __( 'Four Column Grid', 'newspulse' ), 'list' => __( 'List Layout', 'newspulse' ) ) ) );
+    $wp_customize->add_control( 'newspulse_archive_pagination', array( 'label' => __( 'Archive Pagination', 'newspulse' ), 'section' => 'newspulse_archive_options', 'type' => 'select', 'choices' => array( 'numbered' => __( 'Numbered Pagination', 'newspulse' ), 'infinite' => __( 'Infinite Loader / Load More', 'newspulse' ) ) ) );
+    $wp_customize->add_control( 'newspulse_loader_enabled', array( 'label' => __( 'Enable Page Loader', 'newspulse' ), 'section' => 'newspulse_loader_options', 'type' => 'checkbox' ) );
+    $wp_customize->add_control( 'newspulse_loader_style', array( 'label' => __( 'Loader Style (7 Styles)', 'newspulse' ), 'section' => 'newspulse_loader_options', 'type' => 'select', 'choices' => array( 'spinner' => '1. Classic Spinner', 'double' => '2. Double Ring', 'dots' => '3. Three Dots', 'bars' => '4. Equalizer Bars', 'pulse' => '5. Pulse', 'ripple' => '6. Ripple', 'logo' => '7. Newspulse Logo' ) ) );
 }
 add_action( 'customize_register', 'newspulse_customize_register' );
 
@@ -204,7 +225,13 @@ function newspulse_customizer_css() {
     $body_font = get_theme_mod( 'newspulse_body_font', 'Arial, Helvetica, sans-serif' );
     $heading_font = get_theme_mod( 'newspulse_heading_font', 'Georgia, serif' );
     $font_size = max( 13, min( 19, absint( get_theme_mod( 'newspulse_base_font_size', 15 ) ) ) );
-    $css = ':root{--np-container:' . $width . 'px}body{font-family:' . $body_font . ';font-size:' . $font_size . 'px}.np-hero-intro h1,.np-lead-copy h2,.np-slide-copy h3,.np-single h1,.np-page-title{font-family:' . $heading_font . '}';
+    $css = ':root{--np-container:' . $width . 'px}body{font-family:' . $body_font . ';font-size:' . $font_size . 'px}.np-hero-intro h1,.np-lead-copy h2,.np-slide-copy h3,.np-single h1,.np-page-title,.np-section-heading h2{font-family:' . $heading_font . '}';
+    $layout = get_theme_mod( 'newspulse_archive_layout', 'grid-3' );
+    $columns = 'grid-2' === $layout ? 2 : ( 'grid-4' === $layout ? 4 : 3 );
+    $css .= '.np-archive-grid{grid-template-columns:repeat(' . $columns . ',minmax(0,1fr))}';
+    if ( 'list' === $layout ) { $css .= '.np-archive-grid{grid-template-columns:1fr}.np-archive-grid .np-post-card{display:grid;grid-template-columns:minmax(180px,34%) 1fr}.np-archive-grid .np-post-thumb{height:100%;min-height:150px}.np-archive-grid .np-post-content{align-self:center}'; }
+    if ( ! get_theme_mod( 'newspulse_show_sidebar', 1 ) ) { $css .= '.np-content-layout{grid-template-columns:1fr!important}.np-content-layout>.np-sidebar{display:none!important}'; }
+    if ( 'left' === get_theme_mod( 'newspulse_secondary_sidebar_position', 'right' ) ) { $css .= '.np-below-banner{grid-template-columns:minmax(0,1fr) 320px}.np-below-banner .np-below-secondary{order:-1}'; }
     if ( 'left' === get_theme_mod( 'newspulse_sidebar_position', 'right' ) ) { $css .= '.np-content-layout{grid-template-columns:310px minmax(0,1fr)}.np-content-layout>.np-sidebar{grid-column:1;grid-row:1}.np-content-layout>div:first-child{grid-column:2;grid-row:1}'; }
     return $css;
 }
@@ -219,5 +246,47 @@ function newspulse_track_post_views() {
     }
 }
 add_action( 'wp', 'newspulse_track_post_views' );
+
+/** Render the selected page loader. */
+function newspulse_page_loader() {
+    if ( is_admin() || ! get_theme_mod( 'newspulse_loader_enabled', 1 ) ) { return; }
+    $style = sanitize_key( get_theme_mod( 'newspulse_loader_style', 'spinner' ) );
+    $allowed = array( 'spinner', 'double', 'dots', 'bars', 'pulse', 'ripple', 'logo' );
+    if ( ! in_array( $style, $allowed, true ) ) { $style = 'spinner'; }
+    echo '<div class="np-page-loader np-loader-' . esc_attr( $style ) . '" aria-hidden="true"><div class="np-loader-mark">';
+    if ( 'dots' === $style ) { echo '<i></i><i></i><i></i>'; }
+    elseif ( 'bars' === $style ) { echo '<i></i><i></i><i></i><i></i>'; }
+    elseif ( 'logo' === $style ) { echo '<span>NP</span>'; }
+    else { echo '<i></i>'; }
+    echo '</div></div>';
+}
+add_action( 'wp_body_open', 'newspulse_page_loader' );
+
+/** Archive AJAX pagination endpoint. */
+function newspulse_load_more_posts() {
+    check_ajax_referer( 'newspulse_load_more', 'nonce' );
+    $page = max( 1, absint( $_POST['page'] ?? 1 ) );
+    $query = new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish', 'paged' => $page, 'posts_per_page' => get_option( 'posts_per_page' ), 'ignore_sticky_posts' => 1 ) );
+    ob_start();
+    while ( $query->have_posts() ) { $query->the_post(); ?>
+      <article <?php post_class( 'np-post-card' ); ?>><a class="np-post-thumb" href="<?php the_permalink(); ?>"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'newspulse-card' ); } ?></a><div class="np-post-content"><span class="np-category"><?php echo esc_html( newspulse_category_name() ); ?></span><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html( newspulse_excerpt() ); ?></p><?php newspulse_post_meta(); ?></div></article>
+    <?php }
+    wp_reset_postdata();
+    wp_send_json_success( array( 'html' => ob_get_clean(), 'has_more' => $page < $query->max_num_pages ) );
+}
+add_action( 'wp_ajax_newspulse_load_more', 'newspulse_load_more_posts' );
+add_action( 'wp_ajax_nopriv_newspulse_load_more', 'newspulse_load_more_posts' );
+
+function newspulse_load_more_button() {
+    global $wp_query;
+    if ( 'infinite' === get_theme_mod( 'newspulse_archive_pagination', 'numbered' ) && $wp_query->max_num_pages > 1 ) {
+        echo '<div class="np-load-more-wrap"><button class="np-load-more" type="button" data-page="2">' . esc_html__( 'Load More Posts', 'newspulse' ) . '</button></div>';
+    } else { echo '<div class="np-pagination">'; the_posts_pagination(); echo '</div>'; }
+}
+
+function newspulse_ajax_config() {
+    wp_localize_script( 'newspulse-script', 'newspulseAjax', array( 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'newspulse_load_more' ) ) );
+}
+add_action( 'wp_enqueue_scripts', 'newspulse_ajax_config', 30 );
 
 require_once get_template_directory() . '/inc/widgets.php';
