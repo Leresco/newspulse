@@ -89,6 +89,7 @@
       data.append('action', 'newspulse_load_more');
       data.append('nonce', newspulseAjax.nonce);
       data.append('page', page);
+      data.append('query_vars', button.getAttribute('data-query') || '{}');
       button.disabled = true;
       button.textContent = 'Loading…';
       fetch(newspulseAjax.url, { method: 'POST', credentials: 'same-origin', body: data })
