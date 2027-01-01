@@ -16,10 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     <?php } ?>
    </a>
    <div class="np-brand-copy">
-    <a class="np-site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php $name = get_bloginfo( 'name' ); $parts = preg_split( '/(?<=pulse)/i', $name, 2 ); echo esc_html( $name ); ?></a>
+    <?php if ( get_theme_mod( 'newspulse_site_title_display', 1 ) ) : ?><a class="np-site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></a><?php endif; ?>
     <?php if ( get_theme_mod( 'newspulse_tagline_display', 1 ) && get_bloginfo( 'description' ) ) : ?><span class="np-tagline"><?php bloginfo( 'description' ); ?></span><?php endif; ?>
-   </div>
-  </div>
+   </div>  </div>
   <nav class="np-main-nav" id="np-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'newspulse' ); ?>">
    <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'wp_page_menu', 'depth' => 3 ) ); ?>
   </nav>
