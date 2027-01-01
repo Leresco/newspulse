@@ -101,6 +101,7 @@
             button.setAttribute('data-page', String(page + 1));
             button.disabled = false;
             button.textContent = 'Load More Posts';
+            if (observer) { observer.unobserve(button); window.setTimeout(function () { observer.observe(button); }, 350); }
           } else {
             button.parentNode.removeChild(button);
           }
@@ -110,6 +111,13 @@
           button.textContent = 'Try Again';
         });
     });
+    var observer = null;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting && !button.disabled) button.click(); });
+      }, { rootMargin: '300px 0px' });
+      observer.observe(button);
+    }
   });
 
   document.querySelectorAll('[data-np-tabs]').forEach(function (tabs) {
