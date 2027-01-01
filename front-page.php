@@ -1,11 +1,13 @@
 <?php
 /** Front page template. @package Newspulse */
 get_header();
-$posts = new WP_Query( array( 'posts_per_page' => 6, 'ignore_sticky_posts' => 1 ) );
+$featured_count = absint( get_theme_mod( 'newspulse_featured_count', 4 ) );
+$featured_count = max( 2, min( 12, $featured_count ) );
+$posts = new WP_Query( array( 'posts_per_page' => $featured_count + 1, 'ignore_sticky_posts' => 1 ) );
 $all = $posts->posts;
 $lead = $all[0] ?? null;
 $side = array_slice( $all, 1, 4 );
-$featured = array_slice( $all, 1, 4 );
+$featured = array_slice( $all, 1, $featured_count );
 ?>
 <main id="primary">
 <section class="np-hero-wrap"><div class="np-container">
