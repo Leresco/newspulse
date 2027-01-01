@@ -26,6 +26,9 @@ $featured = array_slice( $all, 1, $featured_count );
  <?php $items = array( array( 'Politics', '▤' ), array( 'Business', '▣' ), array( 'Technology', '▱' ), array( 'World', '◎' ) ); foreach ( $items as $item ) : $cat = get_category_by_slug( sanitize_title( $item[0] ) ); ?><a href="<?php echo esc_url( $cat ? get_category_link( $cat->term_id ) : home_url( '/?s=' . rawurlencode( $item[0] ) ) ); ?>"><span class="np-category-icon"><?php echo esc_html( $item[1] ); ?></span><?php echo esc_html( $item[0] ); ?></a><?php endforeach; ?>
  </nav>
 </div></section>
+<?php if ( is_active_sidebar( 'below-banner-primary' ) || ( get_theme_mod( 'newspulse_show_secondary_sidebar', 1 ) && is_active_sidebar( 'below-banner-secondary' ) ) ) : ?>
+<section class="np-below-banner np-container"><div class="np-below-primary"><?php if ( is_active_sidebar( 'below-banner-primary' ) ) { dynamic_sidebar( 'below-banner-primary' ); } ?></div><?php if ( get_theme_mod( 'newspulse_show_secondary_sidebar', 1 ) && is_active_sidebar( 'below-banner-secondary' ) ) : ?><aside class="np-below-secondary"><?php dynamic_sidebar( 'below-banner-secondary' ); ?></aside><?php endif; ?></section>
+<?php endif; ?>
 <?php
 $slider_enabled = (bool) get_theme_mod( 'newspulse_slider_enabled', 1 );
 $slider_count = absint( get_theme_mod( 'newspulse_slider_count', 5 ) );
