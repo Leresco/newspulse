@@ -72,3 +72,23 @@ Tags: news, blog, entertainment, one-column, two-columns, three-columns, custom-
 .np-author-link{display:inline-block;margin-top:4px;color:#fff!important;font-weight:700;border-bottom:1px solid var(--np-red);padding-bottom:2px}
 @media(max-width:760px){.np-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.np-footer-grid{grid-template-columns:1fr}.np-footer-grid>div:first-child{grid-column:auto}}
+
+
+/* Red and black navigation color scheme */
+.np-nav-bar{background:#c8202b;color:#fff;border-top:1px solid #a91620;border-bottom:3px solid #101010}
+.np-nav-bar .np-main-nav a{color:#fff}
+.np-nav-bar .np-main-nav .current-menu-item>a,
+.np-nav-bar .np-main-nav a:hover,
+.np-nav-bar .np-main-nav a:focus{border-color:#101010;color:#101010}
+.np-nav-bar .np-main-nav .sub-menu{background:#101010;border-top:3px solid #c8202b}
+.np-nav-bar .np-main-nav .sub-menu a{color:#fff}
+.np-nav-bar .np-main-nav .sub-menu a:hover,
+.np-nav-bar .np-main-nav .sub-menu a:focus{background:#c8202b;color:#fff}
+@media(max-width:760px){
+  .np-nav-bar{background:#c8202b}
+  .np-nav-bar .np-main-nav a{color:#fff}
+  .np-nav-bar .np-main-nav .sub-menu{background:#101010}
+  .np-nav-bar .np-main-nav .current-menu-item>a,
+  .np-nav-bar .np-main-nav a:hover,
+  .np-nav-bar .np-main-nav a:focus{color:#101010}
+}
