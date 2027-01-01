@@ -92,3 +92,21 @@ Tags: news, blog, entertainment, one-column, two-columns, three-columns, custom-
   .np-nav-bar .np-main-nav a:hover,
   .np-nav-bar .np-main-nav a:focus{color:#101010}
 }
+
+
+/* Search field positioned on the left side of the navigation bar */
+.np-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:58px}
+.np-nav-search{flex:0 0 250px;max-width:250px}
+.np-nav-search .search-form,.np-nav-search form{display:flex;align-items:center;gap:0;margin:0}
+.np-nav-search label{display:block;flex:1;min-width:0}
+.np-nav-search .search-field,.np-nav-search input[type="search"]{width:100%;min-width:0;height:36px;padding:7px 11px;border:1px solid #d7d7d7;border-right:0;border-radius:5px 0 0 5px;background:#fff;color:#151515;font-size:13px}
+.np-nav-search .search-submit,.np-nav-search input[type="submit"],.np-nav-search button{height:36px;padding:0 12px;border:0;border-radius:0 5px 5px 0;background:#101010;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.np-nav-inner .np-main-nav{flex:1;min-width:0}
+.np-nav-inner .np-main-nav ul{justify-content:flex-end}
+@media(max-width:760px){
+ .np-nav-inner{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:9px;padding-bottom:9px}
+ .np-nav-search{flex:initial;max-width:none;width:100%}
+ .np-nav-search .search-form,.np-nav-search form{width:100%}
+ .np-nav-inner .np-main-nav{width:100%}
+ .np-nav-inner .np-main-nav ul{justify-content:flex-start}
+}
