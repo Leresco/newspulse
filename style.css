@@ -240,3 +240,15 @@ Tags: news, blog, entertainment, one-column, two-columns, three-columns, custom-
 .np-story-errors ul{margin:0;padding-left:20px}
 .np-story-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:600px){.np-story-submit{padding:20px 16px;margin:18px auto}.np-story-submit-button button{width:100%}}
+
+
+/* Clear story details on homepage featured and recent article cards */
+.np-post-content{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.np-post-content>.np-category{display:inline-block;color:var(--np-red);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.np-post-content h3{margin:2px 0 0;line-height:1.35}
+.np-post-content h3 a{color:var(--np-ink);text-decoration:none}
+.np-post-content h3 a:hover{color:var(--np-red)}
+.np-post-content>p{display:block;margin:2px 0 5px;color:var(--np-muted);font-size:13px;line-height:1.65}
+.np-post-content>.np-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--np-muted);font-size:11px}
+.np-card-read-more{display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:var(--np-red);font-size:12px;font-weight:800;text-decoration:none}
+.np-card-read-more:hover{color:var(--np-navy);text-decoration:underline}
