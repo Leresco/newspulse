@@ -43,21 +43,36 @@ add_action( 'widgets_init', 'newspulse_widgets_init' );
 
 function newspulse_customize_register( $wp_customize ) {
     $wp_customize->add_section( 'newspulse_options', array( 'title' => __( 'Newspulse Theme Options', 'newspulse' ), 'priority' => 35 ) );
-    $wp_customize->add_setting( 'newspulse_tagline_display', array( 'default' => 1, 'sanitize_callback' => 'absint' ) );
-    $wp_customize->add_control( 'newspulse_tagline_display', array( 'label' => __( 'Show site description in header', 'newspulse' ), 'section' => 'newspulse_options', 'type' => 'checkbox' ) );
-    $wp_customize->add_setting( 'newspulse_subscribe_url', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
-    $wp_customize->add_control( 'newspulse_subscribe_url', array( 'label' => __( 'Subscribe button URL', 'newspulse' ), 'section' => 'newspulse_options', 'type' => 'url' ) );
-    $wp_customize->add_setting( 'newspulse_ticker_enabled', array( 'default' => 1, 'sanitize_callback' => 'absint' ) );
-    $wp_customize->add_control( 'newspulse_ticker_enabled', array( 'label' => __( 'Show breaking news ticker', 'newspulse' ), 'section' => 'newspulse_options', 'type' => 'checkbox' ) );
-    $wp_customize->add_setting( 'newspulse_footer_text', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
-    $wp_customize->add_control( 'newspulse_footer_text', array( 'label' => __( 'Footer copyright text', 'newspulse' ), 'section' => 'newspulse_options', 'type' => 'text' ) );
+    $settings = array(
+        'newspulse_tagline_display' => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
+        'newspulse_subscribe_url'   => array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ),
+        'newspulse_ticker_enabled'  => array( 'default' => 1, 'sanitize_callback' => 'absint' ),
+        'newspulse_footer_text'     => array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
+        'newspulse_hero_title'      => array( 'default' => __( 'Breaking News & Timely Updates', 'newspulse' ), 'sanitize_callback' => 'sanitize_text_field' ),
+        'newspulse_hero_text'       => array( 'default' => __( 'Stay informed with the latest headlines, expert analysis, and real-time updates from around the globe.', 'newspulse' ), 'sanitize_callback' => 'sanitize_textarea_field' ),
+    );
+    foreach ( $settings as $id => $args ) { $wp_customize->add_setting( $id, $args ); }
+    $controls = array(
+        array( 'newspulse_tagline_display', __( 'Show site description in header', 'newspulse' ), 'checkbox' ),
+        array( 'newspulse_subscribe_url', __( 'Subscribe button URL', 'newspulse' ), 'url' ),
+        array( 'newspulse_ticker_enabled', __( 'Show breaking news ticker', 'newspulse' ), 'checkbox' ),
+        array( 'newspulse_footer_text', __( 'Footer copyright text', 'newspulse' ), 'text' ),
+        array( 'newspulse_hero_title', __( 'Homepage hero heading', 'newspulse' ), 'text' ),
+        array( 'newspulse_hero_text', __( 'Homepage hero description', 'newspulse' ), 'textarea' ),
+    );
+    foreach ( $controls as $control ) {
+        $wp_customize->add_control( $control[0], array( 'label' => $control[1], 'section' => 'newspulse_options', 'type' => $control[2] ) );
+    }
 }
 add_action( 'customize_register', 'newspulse_customize_register' );
 
-function newspulse_reading_time() {
-    $content = get_post_field( 'post_content', get_the_ID() );
+function newspulse_reading_time_for_post( $post_id ) {
+    $content = get_post_field( 'post_content', $post_id );
     $words = str_word_count( wp_strip_all_tags( strip_shortcodes( $content ) ) );
     return max( 1, (int) ceil( $words / 220 ) );
+}
+function newspulse_reading_time() {
+    return newspulse_reading_time_for_post( get_the_ID() );
 }
 function newspulse_post_meta() {
     echo '<div class="np-meta"><time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date() ) . '</time><span>•</span><span>' . esc_html( sprintf( __( '%s min read', 'newspulse' ), newspulse_reading_time() ) ) . '</span></div>';
