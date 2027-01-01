@@ -101,8 +101,6 @@ function newspulse_customize_register( $wp_customize ) {
     $wp_customize->add_control( 'newspulse_container_width', array( 'label' => __( 'Content Width (1100–1600px)', 'newspulse' ), 'section' => 'newspulse_layout_options', 'type' => 'range', 'input_attrs' => array( 'min' => 1100, 'max' => 1600, 'step' => 20 ) ) );
     $wp_customize->add_control( 'newspulse_sidebar_position', array( 'label' => __( 'Sidebar Position', 'newspulse' ), 'section' => 'newspulse_layout_options', 'type' => 'select', 'choices' => array( 'right' => __( 'Right Sidebar', 'newspulse' ), 'left' => __( 'Left Sidebar', 'newspulse' ) ) ) );
     $font_choices = array( 'Arial, Helvetica, sans-serif' => 'Arial', 'Georgia, serif' => 'Georgia', 'Verdana, Geneva, sans-serif' => 'Verdana', 'Tahoma, Geneva, sans-serif' => 'Tahoma', 'Trebuchet MS, sans-serif' => 'Trebuchet MS', 'Times New Roman, serif' => 'Times New Roman' );
-    $wp_customize->add_control( 'newspulse_body_font', array( 'label' => __( 'Body Font Family', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'select', 'choices' => $font_choices ) );
-    $wp_customize->add_control( 'newspulse_heading_font', array( 'label' => __( 'Heading Font Family', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'select', 'choices' => $font_choices ) );
     $wp_customize->add_control( 'newspulse_base_font_size', array( 'label' => __( 'Base Font Size (13–19px)', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'range', 'input_attrs' => array( 'min' => 13, 'max' => 19, 'step' => 1 ) ) );
     $wp_customize->add_control( 'newspulse_heading_font', array( 'label' => __( 'Choose Header Font Family', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'select', 'choices' => $font_choices ) );
     $wp_customize->add_control( 'newspulse_body_font', array( 'label' => __( 'Choose Body Font Family', 'newspulse' ), 'section' => 'newspulse_typography_options', 'type' => 'select', 'choices' => $font_choices ) );
@@ -225,7 +223,7 @@ function newspulse_customizer_css() {
     $body_font = get_theme_mod( 'newspulse_body_font', 'Arial, Helvetica, sans-serif' );
     $heading_font = get_theme_mod( 'newspulse_heading_font', 'Georgia, serif' );
     $font_size = max( 13, min( 19, absint( get_theme_mod( 'newspulse_base_font_size', 15 ) ) ) );
-    $css = ':root{--np-container:' . $width . 'px}body{font-family:' . $body_font . ';font-size:' . $font_size . 'px}.np-hero-intro h1,.np-lead-copy h2,.np-slide-copy h3,.np-single h1,.np-page-title,.np-section-heading h2{font-family:' . $heading_font . '}';
+    $css = ':root{--np-container:' . $width . 'px}body{font-family:' . $body_font . ';font-size:' . $font_size . 'px} .np-hero-intro h1,.np-lead-copy h2,.np-slide-copy h3,.np-single h1,.np-page-title,.np-section-heading h2,.np-site-title,.np-main-nav a{font-family:' . $heading_font . '}';
     $layout = get_theme_mod( 'newspulse_archive_layout', 'grid-3' );
     $columns = 'grid-2' === $layout ? 2 : ( 'grid-4' === $layout ? 4 : 3 );
     $css .= '.np-archive-grid{grid-template-columns:repeat(' . $columns . ',minmax(0,1fr))}';
