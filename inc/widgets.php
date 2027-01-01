@@ -85,7 +85,7 @@ class Newspulse_Magazine_Widget extends WP_Widget {
         $args = array(
             'post_type' => 'post',
             'post_status' => 'publish',
-            'posts_per_page' => max( 1, min( 12, absint( $instance['count'] ?? 5 ) ) ),
+            'posts_per_page' => ( 'featured' === $this->kind ) ? max( 1, min( 5, absint( $instance['count'] ?? 5 ) ) ) : max( 1, min( 12, absint( $instance['count'] ?? 5 ) ) ),
             'ignore_sticky_posts' => 1,
         );
         if ( ! empty( $instance['category'] ) ) { $args['category_name'] = sanitize_title( $instance['category'] ); }
