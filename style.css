@@ -60,3 +60,15 @@ Tags: news, blog, entertainment, one-column, two-columns, three-columns, custom-
 /* Navigation sits on its own row between the masthead and trending ticker */
 @media(min-width:761px){.np-nav-bar .np-main-nav ul{min-height:54px}.np-nav-bar .np-main-nav a{padding:15px 0 12px}}
 @media(max-width:760px){.np-nav-bar .np-main-nav .sub-menu{display:block;position:static;box-shadow:none;padding:0 0 0 14px}.np-nav-bar .np-main-nav .sub-menu a{padding:8px 5px}}
+
+
+/* Flexible footer widgets and author profile */
+.np-footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.np-footer-widget{min-width:0;margin-bottom:18px}
+.np-author-profile{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.np-author-photo{width:88px;height:88px;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.18)}
+.np-author-name{font-size:16px;color:#fff;margin:2px 0}
+.np-author-bio{margin:0;line-height:1.65}
+.np-author-link{display:inline-block;margin-top:4px;color:#fff!important;font-weight:700;border-bottom:1px solid var(--np-red);padding-bottom:2px}
+@media(max-width:760px){.np-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.np-footer-grid{grid-template-columns:1fr}.np-footer-grid>div:first-child{grid-column:auto}}
