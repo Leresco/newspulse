@@ -69,4 +69,15 @@
     showSlide(0);
     start();
   });
+  document.querySelectorAll('[data-np-tabs]').forEach(function (tabs) {
+    var buttons = tabs.querySelectorAll('[data-tab]');
+    var panels = tabs.querySelectorAll('[data-panel]');
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var target = button.getAttribute('data-tab');
+        buttons.forEach(function (item) { item.classList.toggle('is-active', item === button); });
+        panels.forEach(function (panel) { panel.classList.toggle('is-active', panel.getAttribute('data-panel') === target); });
+      });
+    });
+  });
 }());
