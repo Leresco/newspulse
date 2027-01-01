@@ -61,5 +61,52 @@ if ( $slider_enabled ) :
  <?php endforeach; else : ?><p><?php esc_html_e( 'Publish news articles to populate this section.', 'newspulse' ); ?></p><?php endif; ?>
  </div>
 </div></section>
+<?php
+// Show additional recent posts below the featured stories, without repeating them.
+$featured_ids = wp_list_pluck( $all, 'ID' );
+$current_page = max( 1, absint( get_query_var( 'paged' ) ), absint( get_query_var( 'page' ) ) );
+$recent_query = new WP_Query( array(
+    'post_type'           => 'post',
+    'post_status'         => 'publish',
+    'posts_per_page'      => 8,
+    'paged'               => $current_page,
+    'post__not_in'        => $featured_ids,
+    'ignore_sticky_posts' => 1,
+) );
+?>
+<section class="np-section np-recent-section">
+ <div class="np-container">
+  <div class="np-section-heading"><h2><?php esc_html_e( 'Recent Posts', 'newspulse' ); ?></h2></div>
+  <div class="np-post-grid">
+   <?php if ( $recent_query->have_posts() ) : while ( $recent_query->have_posts() ) : $recent_query->the_post(); ?>
+   <article class="np-post-card">
+    <a class="np-post-thumb" href="<?php the_permalink(); ?>">
+     <?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'newspulse-card' ); } else { ?><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=640&q=80" alt="<?php esc_attr_e( 'News article', 'newspulse' ); ?>"><?php } ?>
+    </a>
+    <div class="np-post-content">
+     <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+     <p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 19 ) ); ?></p>
+     <div class="np-meta"><time><?php echo esc_html( get_the_date() ); ?></time><span>•</span><span><?php echo esc_html( newspulse_reading_time() ); ?> min read</span></div>
+    </div>
+   </article>
+   <?php endwhile; ?>
+  </div>
+  <?php if ( $recent_query->max_num_pages > 1 ) : ?>
+  <nav class="np-pagination np-home-pagination" aria-label="<?php esc_attr_e( 'Recent posts pagination', 'newspulse' ); ?>">
+   <?php
+   echo wp_kses_post( paginate_links( array(
+       'total'     => $recent_query->max_num_pages,
+       'current'   => $current_page,
+       'prev_text' => __( '‹ Previous', 'newspulse' ),
+       'next_text' => __( 'Next ›', 'newspulse' ),
+       'type'      => 'plain',
+   ) ) );
+   ?>
+  </nav>
+  <?php endif; ?>
+  <?php else : ?><p><?php esc_html_e( 'There are no more recent posts to display.', 'newspulse' ); ?></p></div><?php endif; ?>
+ </div>
+</section>
+<?php wp_reset_postdata(); ?>
 </main>
 <?php get_footer(); ?>
